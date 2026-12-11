@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qubit Lab — Interactive Bloch Sphere &amp; Single-Qubit Circuit Studio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231749c6'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='3.8' fill='none' stroke='%23ffffff' stroke-opacity='0.65' stroke-width='1.4'/%3E%3Cline x1='16' y1='5' x2='16' y2='27' stroke='%23ffffff' stroke-opacity='0.5' stroke-width='1.2'/%3E%3Cline x1='16' y1='16' x2='23' y2='9' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='9' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Interactive Bloch sphere, single-qubit gate visualizer, quantum state comparison, and Z-basis measurement lab."
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('qubit-lab:prefs:v1');
+          var prefs = raw ? JSON.parse(raw) : {};
+          var choice = prefs.theme || 'system';
+          var resolved = choice;
+          if (choice === 'system') {
+            var prefersDark =
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            resolved = prefersDark ? 'dark' : 'light';
+          }
+          var valid = ['light', 'dark', 'high-contrast', 'inverted'];
+          if (valid.indexOf(resolved) === -1) resolved = 'light';
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.setAttribute('data-theme-choice', choice);
+
+          var osReduced =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var reduced = Boolean(prefs.reducedMotion) || Boolean(osReduced);
+          document.documentElement.setAttribute('data-reduced-motion', reduced ? 'true' : 'false');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-theme-choice', 'light');
+          document.documentElement.setAttribute('data-reduced-motion', 'false');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

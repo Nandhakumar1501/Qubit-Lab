@@ -1,0 +1,247 @@
+/* Design Tokens for Qubit Lab
+ * Five appearance choices: system (resolved), light, dark, high-contrast, inverted.
+ * All palettes meet WCAG 2.2 AA contrast targets and are shared across HTML, SVG, and Three.js.
+ */
+
+:root {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --border-width: 1px;
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-med: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-spring: 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Default Light Palette */
+  --bg-page: #faf8f5;
+  --bg-panel: #ffffff;
+  --bg-panel-subtle: #f3f5f9;
+  --bg-control: #ffffff;
+  --bg-control-hover: #eef2fa;
+  --bg-selected: #e8effe;
+
+  --text-primary: #0f2342;
+  --text-muted: #465770;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: #cfd6e3;
+  --border-strong: #64748b;
+  --border-selected: #1749c6;
+
+  --accent-primary: #1749c6;
+  --accent-primary-hover: #123ba3;
+  --accent-secondary: #0f766e;
+  --accent-compare-b: #b45309;
+  --accent-compare-b-bg: #fef3c7;
+  --focus-ring: #1749c6;
+
+  --bloch-sphere-surface: #eef2f8;
+  --bloch-sphere-stroke: #8c9bb3;
+  --bloch-grid: #b6c2d4;
+  --bloch-axis-x: #b91c1c;
+  --bloch-axis-y: #0f766e;
+  --bloch-axis-z: #1749c6;
+  --bloch-vector: #1749c6;
+  --bloch-vector-b: #b45309;
+  --bloch-trail: #5b82e6;
+
+  --prob-track: #e4e9f2;
+  --prob-fill-0: #1749c6;
+  --prob-fill-1: #0f766e;
+
+  --status-error: #b91c1c;
+  --status-error-bg: #fef2f2;
+  --status-warning: #92400e;
+  --status-warning-bg: #fffbeb;
+  --status-success: #166534;
+  --status-success-bg: #f0fdf4;
+
+  --shadow-card: 0 2px 8px rgba(15, 35, 66, 0.05), 0 1px 2px rgba(15, 35, 66, 0.04);
+  --shadow-hover: 0 6px 18px rgba(23, 73, 198, 0.12);
+  --header-bg: rgba(255, 255, 255, 0.88);
+}
+
+:root[data-theme='dark'] {
+  --bg-page: #0d131f;
+  --bg-panel: #151e2e;
+  --bg-panel-subtle: #1d293d;
+  --bg-control: #1a2436;
+  --bg-control-hover: #24324a;
+  --bg-selected: #1e355e;
+
+  --text-primary: #f1f5f9;
+  --text-muted: #b0bfd4;
+  --text-on-accent: #091324;
+
+  --border-subtle: #33435e;
+  --border-strong: #7388a8;
+  --border-selected: #60a5fa;
+
+  --accent-primary: #60a5fa;
+  --accent-primary-hover: #93c5fd;
+  --accent-secondary: #2dd4bf;
+  --accent-compare-b: #fbbf24;
+  --accent-compare-b-bg: #3b2a0a;
+  --focus-ring: #93c5fd;
+
+  --bloch-sphere-surface: #1b273b;
+  --bloch-sphere-stroke: #6f84a6;
+  --bloch-grid: #3b4d6b;
+  --bloch-axis-x: #f87171;
+  --bloch-axis-y: #2dd4bf;
+  --bloch-axis-z: #60a5fa;
+  --bloch-vector: #60a5fa;
+  --bloch-vector-b: #fbbf24;
+  --bloch-trail: #93c5fd;
+
+  --prob-track: #25334a;
+  --prob-fill-0: #60a5fa;
+  --prob-fill-1: #2dd4bf;
+
+  --status-error: #fca5a5;
+  --status-error-bg: #3b1216;
+  --status-warning: #fcd34d;
+  --status-warning-bg: #362709;
+  --status-success: #86efac;
+  --status-success-bg: #0f301b;
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 6px 18px rgba(96, 165, 250, 0.16);
+  --header-bg: rgba(21, 30, 46, 0.88);
+}
+
+:root[data-theme='high-contrast'] {
+  --border-width: 2px;
+
+  --bg-page: #000000;
+  --bg-panel: #000000;
+  --bg-panel-subtle: #111111;
+  --bg-control: #000000;
+  --bg-control-hover: #1f1f1f;
+  --bg-selected: #2a2600;
+
+  --text-primary: #ffffff;
+  --text-muted: #e5e7eb;
+  --text-on-accent: #000000;
+
+  --border-subtle: #ffffff;
+  --border-strong: #ffffff;
+  --border-selected: #ffe600;
+
+  --accent-primary: #ffe600;
+  --accent-primary-hover: #fff176;
+  --accent-secondary: #00f0ff;
+  --accent-compare-b: #00f0ff;
+  --accent-compare-b-bg: #00292e;
+  --focus-ring: #00f0ff;
+
+  --bloch-sphere-surface: #0a0a0a;
+  --bloch-sphere-stroke: #ffffff;
+  --bloch-grid: #888888;
+  --bloch-axis-x: #ff6b6b;
+  --bloch-axis-y: #00f0ff;
+  --bloch-axis-z: #ffe600;
+  --bloch-vector: #ffe600;
+  --bloch-vector-b: #00f0ff;
+  --bloch-trail: #ffffff;
+
+  --prob-track: #222222;
+  --prob-fill-0: #ffe600;
+  --prob-fill-1: #00f0ff;
+
+  --status-error: #ff8080;
+  --status-error-bg: #2e0000;
+  --status-warning: #ffe600;
+  --status-warning-bg: #262100;
+  --status-success: #5eff8f;
+  --status-success-bg: #00290d;
+
+  --shadow-card: none;
+  --shadow-hover: none;
+  --header-bg: #000000;
+}
+
+:root[data-theme='inverted'] {
+  /* Reverse-luminance warm charcoal-plum & amber-cyan palette (distinct from Dark mode) */
+  --bg-page: #151018;
+  --bg-panel: #201825;
+  --bg-panel-subtle: #2b2132;
+  --bg-control: #241b2a;
+  --bg-control-hover: #33263c;
+  --bg-selected: #3e2b14;
+
+  --text-primary: #fcf4e6;
+  --text-muted: #d9c8b4;
+  --text-on-accent: #1c1103;
+
+  --border-subtle: #574463;
+  --border-strong: #9e87ad;
+  --border-selected: #ffb038;
+
+  --accent-primary: #ffb038;
+  --accent-primary-hover: #ffc56b;
+  --accent-secondary: #48e5d2;
+  --accent-compare-b: #48e5d2;
+  --accent-compare-b-bg: #113330;
+  --focus-ring: #48e5d2;
+
+  --bloch-sphere-surface: #251c2b;
+  --bloch-sphere-stroke: #a68fb5;
+  --bloch-grid: #574463;
+  --bloch-axis-x: #ff8577;
+  --bloch-axis-y: #48e5d2;
+  --bloch-axis-z: #ffb038;
+  --bloch-vector: #ffb038;
+  --bloch-vector-b: #48e5d2;
+  --bloch-trail: #ffd085;
+
+  --prob-track: #35293e;
+  --prob-fill-0: #ffb038;
+  --prob-fill-1: #48e5d2;
+
+  --status-error: #ff9c94;
+  --status-error-bg: #3b1616;
+  --status-warning: #ffd275;
+  --status-warning-bg: #38280b;
+  --status-success: #7ef2a6;
+  --status-success-bg: #11331d;
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 6px 18px rgba(255, 176, 56, 0.18);
+  --header-bg: rgba(32, 24, 37, 0.9);
+}
+
+:root[data-reduced-motion='true'] {
+  --transition-fast: 0ms;
+  --transition-med: 0ms;
+  --transition-spring: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-med: 0ms;
+    --transition-spring: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --focus-ring: Highlight;
+    --border-selected: Highlight;
+    --accent-primary: ButtonText;
+  }
+}
